@@ -28,3 +28,8 @@ manual/*.out
 /firmware-zigbee/galoped/.vscode/
 
 firmware-zigbee/zigbee2mqtt-data
+
+# KiCad
+/kicad-galoped-dekad/**/*.zip
+/kicad-galoped-dekad/*.lck
+/kicad-galoped-dekad/*-backups
