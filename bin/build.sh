@@ -6,8 +6,8 @@ VARIANT=$3
 
 if [[ -z "$CHIP" ]] || [[ -z "$BUILD_ENV" ]] || [[ -z "$VARIANT" ]]; then
     echo "Usage: $0 <chipset> <env> <variant>"
-    echo "Chipset: esp32, esp32c6 (fw name only)"
-    echo "Env: tasmota32, tasmota32c6 (build arg)"
+    echo "Chipset: esp32, esp32c6, esp32s3 (fw name only)"
+    echo "Env: tasmota32, tasmota32c6, tasmota32s3 (build arg)"
     echo "Variant: fw variant (fw name only)"
     exit 1
 fi
@@ -24,8 +24,12 @@ if [[ "$CI" = "true" ]]; then
     cp -rva ../safeboot/* variants/tasmota/
 fi
 
-# Copy config overrides
-cp ../user_config_override.h tasmota/
+# Make symlink to common config
+(
+    cd tasmota/
+    rm -rf user_config_override.h
+    ln -s ../../user_config_override.h user_config_override.h
+)
 
 # Build firmware
 platformio run -e $BUILD_ENV

@@ -7,7 +7,7 @@
 
 /tmp/
 
-/firmware/galoped-dekad-firmware-*
+/firmware-wifi/galoped-wifi-firmware-*
 
 /manual/*.log
 /manual/*.aux
