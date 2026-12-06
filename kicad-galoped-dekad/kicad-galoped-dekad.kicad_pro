@@ -519,7 +519,7 @@
       "plot": "",
       "pos_files": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "kicad-galoped-dekad-pcb.step",
       "svg": "",
       "vrml": ""
     },

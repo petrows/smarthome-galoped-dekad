@@ -2121,9 +2121,9 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "/home/devel/projects/pws-kicad-lib/3dmodels/pws-kicad-lib.3dshapes/ESP32-C6-Supermini-with-headers.step"
+		(model "/home/devel/projects/pws-kicad-lib/3dmodels/pws-kicad-lib.3dshapes/ESP32-C6-Supermini.step"
 			(offset
-				(xyz 0 0 4.039999997)
+				(xyz 0 0 1.61)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -7031,7 +7031,7 @@
 		)
 	)
 	(gr_text "x"
-		(at 123 78.5 0)
+		(at 123.5 77.5 0)
 		(layer "F.SilkS")
 		(uuid "9398cafd-d777-49ef-b6f8-8af294020795")
 		(effects
@@ -7043,7 +7043,7 @@
 		)
 	)
 	(gr_text "x"
-		(at 123 83.5 0)
+		(at 123.5 82.5 0)
 		(layer "F.SilkS")
 		(uuid "63850a0b-99fd-42d2-83a3-c36857f45cc8")
 		(effects
