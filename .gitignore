@@ -1,3 +1,9 @@
+# Ignore generated artifacts
+*.zip
+*.zst
+*.gz
+*.bin
+
 # Ignore FrreCad tmp files
 *.FCStd?*
 *.FCBak*
@@ -8,12 +14,6 @@
 /tmp/
 
 /firmware-wifi/galoped-wifi-firmware-*
-
-/manual/*.log
-/manual/*.aux
-manual/*.out
-# This is generated artifact
-/manual/manual.pdf
 
 # ESP-IDF (firmware-zigbee/galoped)
 /firmware-zigbee/galoped/build/
@@ -30,6 +30,5 @@ manual/*.out
 firmware-zigbee/zigbee2mqtt-data
 
 # KiCad
-/kicad-galoped-dekad/**/*.zip
 /kicad-galoped-dekad/*.lck
 /kicad-galoped-dekad/*-backups
