@@ -4,7 +4,7 @@ Vintage analog indicator with modern MCU and Tasmota.
 
 ![Device](doc/assets/p1.jpg)
 
-This device is a universal desktop indicator with nice exterrior and full open source nature. Based on ESP32-WROOM32E SoC module, VID6608 automotive gauge driver and X27-168 automotive gauge stepper motor.
+This device is a universal desktop indicator with nice exterrior and full open source nature. Based on ESP32-C6 SoC module, VID6608 automotive gauge driver and X27-168 automotive gauge stepper motor.
 
 * Analog indication with needle, resolution is 3840 steps;
 * Support to drive 2 motors within included PCB;
@@ -74,9 +74,11 @@ I dont assembly Retro backlight version by default anymore. RGB Backlight looks 
 
 ![PCB bottom](schematic/pcb-bottom.jpg)
 
-Made in EasyEDA Web project:
+Made in KiCad:
 
-* [MCU board](https://oshwlab.com/petrows/galoped-dekad)
+* [MCU board](kicad-galoped-dekad)
+
+KiCad project includes full chematics, footprints and 3D model.
 
 ## Firmware
 
@@ -93,9 +95,7 @@ Scripts are in [firmware configuration files](firmware).
 
 Physical parts are designed in FreeCAD and provided as-is with STL files to print:
 
-![FreeCAD 3d view 1](article/assets/case-3d-1-crop.jpg)
-
-![FreeCAD 3d view 2](article/assets/case-3d-2-crop.jpg)
+![FreeCAD 3d view 2](case/case-freecad.png)
 
 ## Assembly
 
