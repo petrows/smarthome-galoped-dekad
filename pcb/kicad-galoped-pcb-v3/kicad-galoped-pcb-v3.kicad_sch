@@ -10360,7 +10360,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pws-kicad-lib:PWS-ESP32-S3-C6-WROOM-1"
+		(property "Footprint" "pws-kicad-lib:WIRELM-SMD_ESP32-S3-WROOM-1"
 			(at 245.11 107.95 0)
 			(effects
 				(font
@@ -11894,7 +11894,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AMS1117-3.3"
+		(property "Value" "AP2114H-3.3TRG1"
 			(at 250.19 135.89 0)
 			(effects
 				(font
@@ -11912,7 +11912,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.advanced-monolithic.com/pdf/ds1117.pdf"
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2114.pdf"
 			(at 254 142.24 0)
 			(effects
 				(font
@@ -11930,7 +11930,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C6186"
+		(property "LCSC Part" "C150716"
 			(at 254 142.24 0)
 			(effects
 				(font

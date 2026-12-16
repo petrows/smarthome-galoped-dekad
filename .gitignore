@@ -30,5 +30,5 @@
 firmware-zigbee/zigbee2mqtt-data
 
 # KiCad
-/kicad-galoped-dekad/*.lck
-/kicad-galoped-dekad/*-backups
+/pcb/**/*.lck
+/pcb/**/*-backups
