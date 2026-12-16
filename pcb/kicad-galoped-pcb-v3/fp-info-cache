@@ -1,4 +1,4 @@
-27248293460921220
+27257281132183462
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -107926,6 +107926,13 @@ PWS-ESP32-C6-SUPERMINI
 20
 20
 pws-kicad-lib
+PWS-ESP32-S3-C6-WROOM-1
+Universal land pattern for ESP32-S3-WROOM-1 and ESP32-C6-WROOM-1 (18x25.5mm), S3 pad numbering 1-40. No centre ground pad: its position differs between the two modules and soldering it is optional. C6 uses side pads only (C6 pin 15-28 = pads 27-40).
+ESP32-S3 ESP32-C6 WROOM-1 universal WiFi Bluetooth module Espressif no EPAD
+0
+40
+40
+pws-kicad-lib
 PWS-ESP32-S3-SUPERMINI
 
 
@@ -107939,3 +107946,31 @@ PWS-SENSEAIR S8
 0
 9
 9
+pws-kicad-lib
+SW_Tact_3x6mm_H4.5mm_SMD
+Tactile switch, SPST, NO, SMD gull wing, body 6.0x3.5 mm, total height 4.5 mm, pads 1.5x1.2 mm at 9.5 mm pitch
+switch tactile SPST NO SMD 3x6 push button
+0
+2
+2
+pws-kicad-lib
+USB-C-TH_HX-TYPE-C-16P-180-LC-BH10.0-TYPE-C-VERTICAL
+USB Type-C receptacle, USB 2.0, 16 pin, vertical (180 deg), through-hole, height 10.0mm, HX-TYPE-C 16P 180 LC-B H10.0, LCSC C49261584
+USB Type-C USB-C connector receptacle vertical 16P LCSC C49261584
+0
+20
+20
+pws-kicad-lib
+WIRELM-SMD_ESP32-C6-WROOM-1
+Wi-Fi 6 + Bluetooth 5 LE + Zigbee/Thread (802.15.4) module, ESP32-C6 RISC-V, 8MB flash, PCB antenna, USB Serial/JTAG, 18x25.5mm, ESP32-C6-WROOM-1-N8, LCSC C5366877
+ESP32-C6 WROOM WiFi Bluetooth BLE Zigbee Thread module Espressif N8 LCSC C5366877
+0
+49
+37
+pws-kicad-lib
+WIRELM-SMD_ESP32-S3-WROOM-1
+Wi-Fi 4 + Bluetooth 5 LE module, ESP32-S3 dual-core, 8MB flash, 2MB quad PSRAM, PCB antenna, native USB-OTG, 18x25.5mm, ESP32-S3-WROOM-1-N8R2, LCSC C2913204
+ESP32-S3 WROOM WiFi Bluetooth BLE USB module Espressif N8R2 LCSC C2913204
+0
+49
+41

@@ -460,11 +460,16 @@
     }
   },
   "libraries": {
-    "pinned_footprint_libs": [],
-    "pinned_symbol_libs": []
+    "pinned_footprint_libs": [
+      "PWS"
+    ],
+    "pinned_symbol_libs": [
+      "PWS",
+      "pws-kicad-lib"
+    ]
   },
   "meta": {
-    "filename": "kicad-galoped-dekad.kicad_pro",
+    "filename": "kicad-galoped-pcb-v3.kicad_pro",
     "version": 3
   },
   "net_settings": {
