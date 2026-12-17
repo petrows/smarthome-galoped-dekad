@@ -1,0 +1,11 @@
+(version 1)
+
+# USB data lines: keep them on tracks only, no layer changes
+(rule usb_no_vias
+  (condition "A.NetName == '/USB_D+' || A.NetName == '/USB_D-' || A.NetName == 'USB_D+' || A.NetName == 'USB_D-'")
+  (constraint via_count (max 0)))
+
+# USB data lines: length difference inside the pair
+(rule usb_skew
+  (condition "A.inDiffPair('*USB_D')")
+  (constraint skew (max 2mm)))

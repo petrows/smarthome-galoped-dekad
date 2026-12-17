@@ -1,0 +1,154 @@
+# Galoped PCB v3 (Ausf.C)
+
+One board for two Espressif modules with native USB: **ESP32-S3-WROOM-1** and
+**ESP32-C6-WROOM-1**. Both share the 18 × 25.5 mm outline and the two side rows
+of pads, and the board uses only those shared pads.
+
+This file records the design decisions that are not obvious from the schematic.
+Nothing here has been verified on assembled hardware yet.
+
+## Which module fits
+
+| Module | Flash / PSRAM | Fits | Notes |
+|---|---|---|---|
+| ESP32-S3-WROOM-1-N8R2 | 8 MB / 2 MB | yes | default choice for S3 |
+| ESP32-S3-WROOM-1-N4, N8, N16 | 4–16 MB / none | yes | |
+| ESP32-S3-WROOM-1-N16R2 | 16 MB / 2 MB | yes | |
+| ESP32-S3-WROOM-1-N4R8, N8R8, N16R8 | any / 8 MB | with losses | see "R8 modules" |
+| ESP32-C6-WROOM-1-N4, N8 | 4–8 MB / none | yes | hand soldering only, see "Footprint" |
+| ESP32-S3-WROOM-1U-*, ESP32-C6-WROOM-1U-* | | no | external-antenna variants; the layout relies on the PCB antenna overhanging the board edge |
+
+JLCPCB part numbers: N8R2 is C2913204, C6 N8 is C5366877.
+
+### What differs between S3 and C6
+
+| | S3 | C6 |
+|---|---|---|
+| Radio | Wi-Fi 4, Bluetooth LE | Wi-Fi 6, Bluetooth LE, Zigbee, Thread |
+| USB | full device (HID possible) | serial port and JTAG only |
+| PSRAM | R2 / R8 variants | none |
+| J6 pin 12 | IO41 | not connected |
+
+## Footprint
+
+The board carries the S3 footprint `pws-kicad-lib:WIRELM-SMD_ESP32-S3-WROOM-1`
+with the centre ground pad (pad 41). This is for factory assembly of S3 modules.
+
+A C6 module has its ground pad about 2 mm higher, so it does not line up with
+pad 41. The side pads match, so a C6 can be soldered by hand, but its exposed
+ground pad then rests partly on the S3 pad and partly on solder mask. Keep
+tracks and vias out of that area on the module side.
+
+`pws-kicad-lib:PWS-ESP32-S3-C6-WROOM-1` is the same footprint without the centre
+pad and with a keepout covering both ground-pad positions. Use it if the board
+is meant for either module and assembled by hand.
+
+## Pin assignment
+
+Pad numbers follow the S3 module. Net names in the schematic use S3 GPIO numbers.
+
+| Pad | S3 | C6 | Function |
+|---|---|---|---|
+| 3 | EN | EN | reset, RC 10 k / 1 µF, on J5 |
+| 4 | IO4 | GPIO4 | J6 pin 5 |
+| 5 | IO5 | GPIO5 | J6 pin 6 |
+| 6 | IO6 | GPIO6 | RGB strip data (J1) |
+| 7 | IO7 | GPIO7 | J6 pin 7 |
+| 8 | IO15 | GPIO0 | S8 sensor TX → MCU RX |
+| 9 | IO16 | GPIO1 | MCU TX → S8 sensor RX |
+| 10 | IO17 | GPIO8 | J6 pin 8, pulled up by R12 |
+| 11 | IO18 | GPIO10 | J6 pin 9 |
+| 12 | IO8 | GPIO11 | J6 pin 10 |
+| 13 | IO19 | GPIO12 | USB D− |
+| 14 | IO20 | GPIO13 | USB D+ |
+| 27 | IO0 | GPIO9 | BOOT button, on J5 |
+| 28 | IO35 | GPIO18 | LINK LED |
+| 29 | IO36 | GPIO19 | USER1 button |
+| 30 | IO37 | GPIO20 | J6 pin 11 |
+| 31 | IO38 | GPIO21 | motor A step |
+| 32 | IO39 | GPIO22 | motor A direction |
+| 33 | IO40 | GPIO23 | motor B step |
+| 34 | IO41 | not connected | J6 pin 12 |
+| 35 | IO42 | GPIO15 | motor B direction |
+| 36 | RXD0 | RXD0 | UART0, on J5 |
+| 37 | TXD0 | TXD0 | UART0, on J5 |
+| 38 | IO2 | GPIO3 | I2C SDA |
+| 39 | IO1 | GPIO2 | I2C SCL |
+
+The bottom row of the S3 module (pads 15–26) is left unconnected: the C6 has no
+pads there.
+
+The pinout is not compatible with the v2 board. v3 needs its own firmware
+configuration for each module.
+
+## R8 modules
+
+On S3 modules with 8 MB PSRAM (`R8`) the module itself uses IO35, IO36 and IO37,
+so pads 28–30 are dead. Only secondary functions sit there on purpose:
+
+| Pad | Lost with an R8 module |
+|---|---|
+| 28 | LINK LED |
+| 29 | USER1 button |
+| 30 | J6 pin 11 |
+
+Motors, both sensors, I2C, the RGB strip, USB, BOOT and the other seven J6 pins
+keep working.
+
+## Strapping pins
+
+| Pad | Module | Pin | What the board does |
+|---|---|---|---|
+| 27 | both | IO0 / GPIO9 | BOOT button with 12 k pull-up |
+| 10 | C6 | GPIO8 | must be high when entering download mode; R12 (12 k to 3V3) provides it. Do not pull this J6 pin low at reset |
+| 35 | C6 | GPIO15 | selects the JTAG source, but only if `EFUSE_JTAG_SEL_ENABLE` is burnt. With default eFuses the level is ignored. The pin has no internal pull, so it floats until firmware drives it |
+| 4, 5 | C6 | GPIO4, GPIO5 | MTMS / MTDI straps; do not drive these J6 pins at reset |
+
+If `EFUSE_JTAG_SEL_ENABLE` is ever burnt on a C6, add a pull resistor on pad 35.
+
+S3 strapping pins IO3, IO45 and IO46 are in the unused bottom row.
+
+## Connectors
+
+| Ref | Purpose | Pins |
+|---|---|---|
+| J1 | RGB strip | 5V, IO6, GND |
+| J2, J3 | motors A and B | VID6608 outputs |
+| J4 | external power | 5V, GND |
+| J5 | programming, ESP-Prog 2×3 order | 1 EN, 2 5V, 3 TXD0, 4 GND, 5 RXD0, 6 BOOT |
+| J6 | spare GPIO | 1 5V, 2 3V3, 3–4 GND, 5 IO4, 6 IO5, 7 IO7, 8 IO17, 9 IO18, 10 IO8, 11 IO37, 12 IO41 |
+| J7 | USB-C | power and USB data |
+
+J5 pin 2 is tied to the 5V rail. An ESP-Prog set to 3.3 V will not power the board.
+
+## Power
+
+- USB-C with 5.1 k on both CC lines: the board draws 5 V from any source,
+  including USB-PD chargers. It never negotiates a higher voltage.
+- J4, J7 VBUS, J5 pin 2 and J1 pin 1 are one rail with no diode or fuse. Power
+  applied to J4 back-feeds the USB host. Do not connect both at once.
+- The regulator is AP2114H-3.3 (SOT-223, pinout GND / VOUT / VIN). Its input
+  limit is 6 V, so J4 takes 5 V only.
+  The `HA` variant (AP2114HA) has a different pinout and does not fit.
+- C9 (47 µF electrolytic) is optional. Fit it when an RGB strip or the S8 sensor
+  is connected, or when the supply cable is long. With C9 fitted the capacitance
+  on VBUS exceeds the 10 µF USB limit; weak hubs may drop the port on plug-in.
+
+## Assembly
+
+Factory assembly covers the bottom side only: module, FRAM, regulator, USB ESD
+diode, resistors and capacitors. Fitted by hand: VID6608, both buttons, USB
+connector, LEDs, C9, all connectors, the S8 sensor and the AHT20 board.
+
+LED resistors R10 and R11 are 470 Ω. For low brightness from 3.3 V use
+1–2.2 kΩ with red, yellow or standard green LEDs.
+
+## Layout rules
+
+- `kicad-galoped-pcb-v3.kicad_dru` checks the USB data lines: no vias, length
+  difference at most 2 mm.
+- USB data, VBUS, CC lines and the parts around the connector are routed by hand
+  and locked. Route the rest around them.
+- Net classes: signals 0.4 mm, 5V and 3V3 0.8 mm, clearance 0.2 mm.
+- The module antenna overhangs the top board edge. Keep copper and parts away
+  from it.

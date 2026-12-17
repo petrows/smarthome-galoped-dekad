@@ -1,4 +1,4 @@
-27257281132183462
+27259078641706200
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -107915,6 +107915,13 @@ pws-kicad-lib
 PWS-AHT20-BMP280-Socket
 
 
+0
+4
+4
+pws-kicad-lib
+PWS-AHT20-BMP280-Vertical
+AHT20+BMP280 sensor module mounted vertically (perpendicular to the PCB) on a 1x04 2.54mm right-angle pin header placed on the component side of the module; sensors face -X, over the header body
+AHT20 BMP280 sensor module vertical
 0
 4
 4

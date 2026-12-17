@@ -5380,9 +5380,27 @@
 		(at 171.45 27.94)
 		(uuid "65668c9d-863e-4b53-b2b3-93e76ea6eea2")
 	)
-	(no_connect
-		(at 266.7 69.85)
-		(uuid "874ed61b-da2c-4c1b-8f9d-d1babd5d8769")
+	(global_label "IO41"
+		(shape input)
+		(at 266.7 69.85 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "49222071-92af-4df5-add0-6fbcabb57e0f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 266.7 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
 	)
 	(no_connect
 		(at 246.38 100.33)
@@ -6380,7 +6398,7 @@
 		)
 		(uuid "fd4ff556-2133-4e33-afc9-2abec64f2cdb")
 	)
-	(global_label "IO36"
+	(global_label "IO37"
 		(shape input)
 		(at 57.15 36.83 180)
 		(fields_autoplaced yes)
@@ -6402,7 +6420,7 @@
 			)
 		)
 	)
-	(global_label "IO2"
+	(global_label "SDA"
 		(shape input)
 		(at 266.7 59.69 0)
 		(fields_autoplaced yes)
@@ -6424,7 +6442,7 @@
 			)
 		)
 	)
-	(global_label "MA-F"
+	(global_label "IO4"
 		(shape input)
 		(at 223.52 62.23 180)
 		(fields_autoplaced yes)
@@ -6534,7 +6552,7 @@
 			)
 		)
 	)
-	(global_label "MA-CW"
+	(global_label "IO5"
 		(shape input)
 		(at 223.52 64.77 180)
 		(fields_autoplaced yes)
@@ -6688,7 +6706,7 @@
 			)
 		)
 	)
-	(global_label "IO1"
+	(global_label "IO16"
 		(shape input)
 		(at 171.45 38.1 0)
 		(fields_autoplaced yes)
@@ -6798,7 +6816,7 @@
 			)
 		)
 	)
-	(global_label "IO15"
+	(global_label "IO5"
 		(shape input)
 		(at 69.85 29.21 0)
 		(fields_autoplaced yes)
@@ -6820,7 +6838,7 @@
 			)
 		)
 	)
-	(global_label "IO37"
+	(global_label "IO41"
 		(shape input)
 		(at 69.85 36.83 0)
 		(fields_autoplaced yes)
@@ -6908,7 +6926,7 @@
 			)
 		)
 	)
-	(global_label "IO1"
+	(global_label "SCL"
 		(shape input)
 		(at 266.7 57.15 0)
 		(fields_autoplaced yes)
@@ -6974,7 +6992,7 @@
 			)
 		)
 	)
-	(global_label "SCL"
+	(global_label "IO8"
 		(shape input)
 		(at 223.52 82.55 180)
 		(fields_autoplaced yes)
@@ -7216,7 +7234,7 @@
 			)
 		)
 	)
-	(global_label "SDA"
+	(global_label "IO17"
 		(shape input)
 		(at 223.52 77.47 180)
 		(fields_autoplaced yes)
@@ -7238,7 +7256,7 @@
 			)
 		)
 	)
-	(global_label "IO35"
+	(global_label "IO8"
 		(shape input)
 		(at 69.85 34.29 0)
 		(fields_autoplaced yes)
@@ -7282,7 +7300,7 @@
 			)
 		)
 	)
-	(global_label "IO35"
+	(global_label "LINK"
 		(shape input)
 		(at 266.7 85.09 0)
 		(fields_autoplaced yes)
@@ -7348,7 +7366,7 @@
 			)
 		)
 	)
-	(global_label "IO8"
+	(global_label "IO4"
 		(shape input)
 		(at 57.15 29.21 180)
 		(fields_autoplaced yes)
@@ -7480,7 +7498,7 @@
 			)
 		)
 	)
-	(global_label "IO40"
+	(global_label "MB-F"
 		(shape input)
 		(at 266.7 72.39 0)
 		(fields_autoplaced yes)
@@ -7634,7 +7652,7 @@
 			)
 		)
 	)
-	(global_label "MB-CW"
+	(global_label "MA-CW"
 		(shape input)
 		(at 266.7 74.93 0)
 		(fields_autoplaced yes)
@@ -7700,7 +7718,7 @@
 			)
 		)
 	)
-	(global_label "IO40"
+	(global_label "IO18"
 		(shape input)
 		(at 57.15 34.29 180)
 		(fields_autoplaced yes)
@@ -7920,7 +7938,7 @@
 			)
 		)
 	)
-	(global_label "MB-F"
+	(global_label "MA-F"
 		(shape input)
 		(at 266.7 77.47 0)
 		(fields_autoplaced yes)
@@ -8008,7 +8026,7 @@
 			)
 		)
 	)
-	(global_label "IO16"
+	(global_label "IO17"
 		(shape input)
 		(at 69.85 31.75 0)
 		(fields_autoplaced yes)
@@ -8030,7 +8048,7 @@
 			)
 		)
 	)
-	(global_label "LINK"
+	(global_label "MB-CW"
 		(shape input)
 		(at 266.7 67.31 0)
 		(fields_autoplaced yes)
@@ -8228,7 +8246,7 @@
 			)
 		)
 	)
-	(global_label "IO2"
+	(global_label "IO15"
 		(shape input)
 		(at 171.45 33.02 0)
 		(fields_autoplaced yes)
@@ -8250,7 +8268,7 @@
 			)
 		)
 	)
-	(global_label "IO8"
+	(global_label "IO18"
 		(shape input)
 		(at 223.52 80.01 180)
 		(fields_autoplaced yes)
@@ -8356,7 +8374,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "06da1248-f09e-4515-b5a7-605954fe777e")
-		(property "Reference" "JJ2"
+		(property "Reference" "J6"
 			(at 63.5 17.78 0)
 			(effects
 				(font
@@ -8438,7 +8456,7 @@
 		(instances
 			(project "kicad-galoped-pcb-v3"
 				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
-					(reference "JJ2")
+					(reference "J6")
 					(unit 1)
 				)
 			)
@@ -11828,7 +11846,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pws-kicad-lib:PWS-AHT20-BMP280"
+		(property "Footprint" "pws-kicad-lib:PWS-AHT20-BMP280-Vertical"
 			(at 104.394 41.656 0)
 			(effects
 				(font
@@ -11967,7 +11985,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a99c4093-4997-4965-b24b-07e47eedb48b")
-		(property "Reference" "JJ1"
+		(property "Reference" "J5"
 			(at 31.75 17.78 0)
 			(effects
 				(font
@@ -12031,7 +12049,7 @@
 		(instances
 			(project "kicad-galoped-pcb-v3"
 				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
-					(reference "JJ1")
+					(reference "J5")
 					(unit 1)
 				)
 			)
@@ -12522,7 +12540,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c19dc102-d907-4d51-8a67-14c33f4cdbf2")
-		(property "Reference" "USB1"
+		(property "Reference" "J7"
 			(at 49.1333 62.23 0)
 			(effects
 				(font
@@ -12657,7 +12675,7 @@
 		(instances
 			(project "kicad-galoped-pcb-v3"
 				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
-					(reference "USB1")
+					(reference "J7")
 					(unit 1)
 				)
 			)
@@ -13633,6 +13651,118 @@
 					(reference "#PWR013")
 					(unit 1)
 				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 163.83 158.75 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "19bf94a7-ef09-465c-b0b5-705e874d9d0d")
+		(property "Reference" "R12"
+			(at 163.83 152.4 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "12K"
+			(at 163.83 154.94 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 163.83 160.528 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 163.83 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 163.83 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "e6be5d68-212a-4e8b-aa0f-98fd7bbe4d2f")
+		)
+		(pin "1"
+			(uuid "9ff254cb-5ead-4534-ae97-c6158851cd4c")
+		)
+		(instances
+			(project "kicad-galoped-pcb-v3"
+				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "IO17"
+		(shape input)
+		(at 160.02 158.75 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bf817551-7997-4ed0-ba93-f745799d1bcc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 160.02 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "3V3"
+		(shape input)
+		(at 167.64 158.75 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "634840fd-6458-41cd-821f-0ae913ba7345")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 167.64 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
 			)
 		)
 	)

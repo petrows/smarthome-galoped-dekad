@@ -474,7 +474,8 @@
   },
   "libraries": {
     "pinned_footprint_libs": [
-      "PWS"
+      "PWS",
+      "pws-kicad-lib"
     ],
     "pinned_symbol_libs": [
       "PWS",
