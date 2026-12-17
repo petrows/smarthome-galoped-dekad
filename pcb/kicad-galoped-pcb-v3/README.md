@@ -81,6 +81,23 @@ pads there.
 The pinout is not compatible with the v2 board. v3 needs its own firmware
 configuration for each module.
 
+## VID6608 pinout
+
+The VID6608 datasheet (`datasheet/VID6608.pdf`) contradicts itself for the SOP-16
+package: the "Pin Description" table swaps the control inputs of drivers A and B.
+The "Pin Configuration" drawing is the correct one, and the schematic symbol
+`pws-kicad-lib:VID6608` follows the drawing:
+
+| Function | Driver A | Driver B | Table in the datasheet (wrong) |
+|---|---|---|---|
+| f(scx), step | pin 10 | pin 2 | 2 / 10 |
+| CW/CCW, direction | pin 9 | pin 1 | 1 / 9 |
+| Coil outputs | pins 3–6 | pins 11–14 | same |
+
+So `MA-F` / `MA-CW` go to pins 10 / 9 and drive J2 (`MA`), `MB-F` / `MB-CW` go to
+pins 2 / 1 and drive J3 (`MB`). This is intentional and matches the v2 board; do
+not "fix" it to match the table.
+
 ## R8 modules
 
 On S3 modules with 8 MB PSRAM (`R8`) the module itself uses IO35, IO36 and IO37,

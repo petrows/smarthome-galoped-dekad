@@ -1,4 +1,4 @@
-27260876028079633
+27262693641332899
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -107960,6 +107960,13 @@ PWS-SENSEAIR S8-Minimal
 0
 9
 9
+pws-kicad-lib
+PWS-VID6608
+VID6608 dual gauge stepper driver, SOP-16 3.9x9.9mm P1.27mm (JEDEC MS-012 AC), pin functions on F.Fab
+VID6608 SOIC SOP-16 stepper driver
+0
+16
+16
 pws-kicad-lib
 SW_Tact_3x6mm_H4.5mm_SMD
 Tactile switch, SPST, NO, SMD gull wing, body 6.0x3.5 mm, total height 4.5 mm, pads 1.5x1.2 mm at 9.5 mm pitch
