@@ -5380,28 +5380,6 @@
 		(at 171.45 27.94)
 		(uuid "65668c9d-863e-4b53-b2b3-93e76ea6eea2")
 	)
-	(global_label "IO41"
-		(shape input)
-		(at 266.7 69.85 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "49222071-92af-4df5-add0-6fbcabb57e0f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 266.7 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(no_connect
 		(at 246.38 100.33)
 		(uuid "9372f67f-58cd-48dc-a549-017f9e38fb3f")
@@ -7014,6 +6992,28 @@
 			)
 		)
 	)
+	(global_label "IO41"
+		(shape input)
+		(at 266.7 69.85 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "49222071-92af-4df5-add0-6fbcabb57e0f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 266.7 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "3V3"
 		(shape input)
 		(at 148.59 106.68 180)
@@ -7115,6 +7115,28 @@
 		(uuid "5a9d8936-a21d-47f0-990b-ef9744d87231")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 266.7 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "3V3"
+		(shape input)
+		(at 167.64 158.75 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "634840fd-6458-41cd-821f-0ae913ba7345")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 167.64 158.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7960,6 +7982,28 @@
 			)
 		)
 	)
+	(global_label "IO17"
+		(shape input)
+		(at 160.02 158.75 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bf817551-7997-4ed0-ba93-f745799d1bcc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 160.02 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "5V"
 		(shape input)
 		(at 57.15 80.01 0)
@@ -8664,6 +8708,74 @@
 			(project "kicad-galoped-pcb-v3"
 				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
 					(reference "#PWR026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 163.83 158.75 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "19bf94a7-ef09-465c-b0b5-705e874d9d0d")
+		(property "Reference" "R12"
+			(at 163.83 152.4 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "12K"
+			(at 163.83 154.94 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 163.83 160.528 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 163.83 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 163.83 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "e6be5d68-212a-4e8b-aa0f-98fd7bbe4d2f")
+		)
+		(pin "1"
+			(uuid "9ff254cb-5ead-4534-ae97-c6158851cd4c")
+		)
+		(instances
+			(project "kicad-galoped-pcb-v3"
+				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
+					(reference "R12")
 					(unit 1)
 				)
 			)
@@ -12977,7 +13089,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pws-kicad-lib:PWS-SENSEAIR S8"
+		(property "Footprint" "pws-kicad-lib:PWS-SENSEAIR S8-Minimal"
 			(at 150.114 52.578 0)
 			(effects
 				(font
@@ -13651,118 +13763,6 @@
 					(reference "#PWR013")
 					(unit 1)
 				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 163.83 158.75 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "19bf94a7-ef09-465c-b0b5-705e874d9d0d")
-		(property "Reference" "R12"
-			(at 163.83 152.4 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "12K"
-			(at 163.83 154.94 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 163.83 160.528 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 163.83 158.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 163.83 158.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "e6be5d68-212a-4e8b-aa0f-98fd7bbe4d2f")
-		)
-		(pin "1"
-			(uuid "9ff254cb-5ead-4534-ae97-c6158851cd4c")
-		)
-		(instances
-			(project "kicad-galoped-pcb-v3"
-				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
-					(reference "R12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "IO17"
-		(shape input)
-		(at 160.02 158.75 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "bf817551-7997-4ed0-ba93-f745799d1bcc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 160.02 158.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "3V3"
-		(shape input)
-		(at 167.64 158.75 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "634840fd-6458-41cd-821f-0ae913ba7345")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 167.64 158.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
 			)
 		)
 	)
