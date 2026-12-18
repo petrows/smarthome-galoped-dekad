@@ -15,7 +15,7 @@ Nothing here has been verified on assembled hardware yet.
 | ESP32-S3-WROOM-1-N4, N8, N16 | 4–16 MB / none | yes | |
 | ESP32-S3-WROOM-1-N16R2 | 16 MB / 2 MB | yes | |
 | ESP32-S3-WROOM-1-N4R8, N8R8, N16R8 | any / 8 MB | with losses | see "R8 modules" |
-| ESP32-C6-WROOM-1-N4, N8 | 4–8 MB / none | yes | hand soldering only, see "Footprint" |
+| ESP32-C6-WROOM-1-N4, N8 | 4–8 MB / none | yes | |
 | ESP32-S3-WROOM-1U-*, ESP32-C6-WROOM-1U-* | | no | external-antenna variants; the layout relies on the PCB antenna overhanging the board edge |
 
 JLCPCB part numbers: N8R2 is C2913204, C6 N8 is C5366877.
@@ -31,17 +31,25 @@ JLCPCB part numbers: N8R2 is C2913204, C6 N8 is C5366877.
 
 ## Footprint
 
-The board carries the S3 footprint `pws-kicad-lib:WIRELM-SMD_ESP32-S3-WROOM-1`
-with the centre ground pad (pad 41). This is for factory assembly of S3 modules.
+The board carries the universal footprint
+`pws-kicad-lib:PWS-ESP32-S3-C6-WROOM-1`. The module is soldered by hand: JLCPCB
+fits ESP32 modules only with standard assembly, not economic.
 
-A C6 module has its ground pad about 2 mm higher, so it does not line up with
-pad 41. The side pads match, so a C6 can be soldered by hand, but its exposed
-ground pad then rests partly on the S3 pad and partly on solder mask. Keep
-tracks and vias out of that area on the module side.
+- Only the two side rows have pads: 1–14 and 27–40. They are identical on the
+  S3 and the C6.
+- There is no centre ground pad. Its position differs by about 2 mm between the
+  two modules and it cannot be reached with an iron. A keepout in the footprint
+  and a rule area on the board keep tracks and vias out of both positions on
+  the module side.
+- The S3 bottom row (pads 15–26) has no pads either: nothing connects there and
+  the C6 has no pads in that place. Tracks may pass under it. The bare pads of
+  an S3 module then rest on solder mask, so keep vias out from under that row
+  (board y ≈ 68.2–69.7 mm, x 127–143 mm) or make sure they are tented.
+- DRC reports "No pad found for pin 15…26 / 41" for U5. This is expected: the
+  symbol still has those pins.
 
-`pws-kicad-lib:PWS-ESP32-S3-C6-WROOM-1` is the same footprint without the centre
-pad and with a keepout covering both ground-pad positions. Use it if the board
-is meant for either module and assembled by hand.
+`pws-kicad-lib:WIRELM-SMD_ESP32-S3-WROOM-1` is the full S3 footprint with all
+pads and the centre pad, for factory assembly of S3 modules only.
 
 ## Pin assignment
 
@@ -75,8 +83,8 @@ Pad numbers follow the S3 module. Net names in the schematic use S3 GPIO numbers
 | 38 | IO2 | GPIO3 | I2C SDA |
 | 39 | IO1 | GPIO2 | I2C SCL |
 
-The bottom row of the S3 module (pads 15–26) is left unconnected: the C6 has no
-pads there.
+The bottom row of the S3 module (pads 15–26) is not used and has no pads on
+the board: the C6 has no pads there.
 
 The pinout is not compatible with the v2 board. v3 needs its own firmware
 configuration for each module.
@@ -172,8 +180,9 @@ J5 pin 2 is tied to the 5V rail. An ESP-Prog set to 3.3 V will not power the boa
 
 ## Assembly
 
-Factory assembly covers the bottom side only: module, FRAM, regulator, USB ESD
-diode, resistors and capacitors. Fitted by hand: VID6608, the three buttons, USB
+Factory assembly covers the bottom side only: FRAM, regulator, USB ESD diode,
+resistors and capacitors. Fitted by hand: the ESP32 module (U5 stays in the BOM
+and placement file; deselect it when ordering), VID6608, the three buttons, USB
 connector, LEDs, C9, all connectors, the S8 sensor and the AHT20 board.
 
 The production files come from the Fabrication Toolkit plugin, which reads
@@ -183,9 +192,8 @@ footprint fields on the board (run Update PCB from Schematic first):
 - Hand-fitted parts are marked "Exclude from BOM" in the schematic and
   "Exclude from position files" on the footprint, so they appear in neither
   file. A new hand-fitted part needs both flags.
-- `FT Rotation Offset` corrects the placement angle of a single part. D1 has 90.
-  This value was derived from the JLCPCB preview and still has to be confirmed
-  there; use 270 if D1 shows upside down.
+- `FT Rotation Offset` corrects the placement angle of a single part. D1 has 90;
+  the resulting orientation was checked in the JLCPCB placement preview.
 
 | Parts | Value | JLCPCB part |
 |---|---|---|

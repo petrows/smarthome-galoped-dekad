@@ -1,4 +1,4 @@
-27262693933163899
+27262694112404528
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -107934,11 +107934,11 @@ PWS-ESP32-C6-SUPERMINI
 20
 pws-kicad-lib
 PWS-ESP32-S3-C6-WROOM-1
-Universal land pattern for ESP32-S3-WROOM-1 and ESP32-C6-WROOM-1 (18x25.5mm), S3 pad numbering 1-40. No centre ground pad: its position differs between the two modules and soldering it is optional. C6 uses side pads only (C6 pin 15-28 = pads 27-40).
+Universal land pattern for ESP32-S3-WROOM-1 and ESP32-C6-WROOM-1 (18x25.5mm), S3 pad numbering, side rows only: pads 1-14 and 27-40. The S3 bottom row (pads 15-26) is omitted: the C6 has no pads there and they are not needed, which frees the area for tracks. No centre ground pad: its position differs between the two modules and soldering it is optional. C6 uses side pads only (C6 pin 15-28 = pads 27-40).
 ESP32-S3 ESP32-C6 WROOM-1 universal WiFi Bluetooth module Espressif no EPAD
 0
-40
-40
+28
+28
 pws-kicad-lib
 PWS-ESP32-S3-SUPERMINI
 

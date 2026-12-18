@@ -11134,7 +11134,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pws-kicad-lib:WIRELM-SMD_ESP32-S3-WROOM-1"
+		(property "Footprint" "pws-kicad-lib:PWS-ESP32-S3-C6-WROOM-1"
 			(at 245.11 107.95 0)
 			(effects
 				(font
