@@ -49,7 +49,7 @@ Pad numbers follow the S3 module. Net names in the schematic use S3 GPIO numbers
 
 | Pad | S3 | C6 | Function |
 |---|---|---|---|
-| 3 | EN | EN | reset, RC 10 k / 1 µF, on J5 |
+| 3 | EN | EN | RESET button (SW2), RC 10 k / 1 µF, on J5 |
 | 4 | IO4 | GPIO4 | J6 pin 5 |
 | 5 | IO5 | GPIO5 | J6 pin 6 |
 | 6 | IO6 | GPIO6 | RGB strip data (J1) |
@@ -61,9 +61,9 @@ Pad numbers follow the S3 module. Net names in the schematic use S3 GPIO numbers
 | 12 | IO8 | GPIO11 | J6 pin 10 |
 | 13 | IO19 | GPIO12 | USB D− |
 | 14 | IO20 | GPIO13 | USB D+ |
-| 27 | IO0 | GPIO9 | BOOT button, on J5 |
+| 27 | IO0 | GPIO9 | BOOT button (SW1), on J5 |
 | 28 | IO35 | GPIO18 | LINK LED |
-| 29 | IO36 | GPIO19 | USER1 button |
+| 29 | IO36 | GPIO19 | USER1 button (SW3) |
 | 30 | IO37 | GPIO20 | J6 pin 11 |
 | 31 | IO38 | GPIO21 | motor A step |
 | 32 | IO39 | GPIO22 | motor A direction |
@@ -98,6 +98,25 @@ So `MA-F` / `MA-CW` go to pins 10 / 9 and drive J2 (`MA`), `MB-F` / `MB-CW` go t
 pins 2 / 1 and drive J3 (`MB`). This is intentional and matches the v2 board; do
 not "fix" it to match the table.
 
+## Buttons
+
+| Ref | Name | Net | Circuit |
+|---|---|---|---|
+| SW1 | BOOT | IO0 / GPIO9 | R4 12 k pull-up, C4 100 nF to GND, R3 470 Ω in series to the module |
+| SW2 | RESET | EN | straight to GND, in parallel with C8 1 µF; R9 10 k pull-up |
+| SW3 | USER1 | IO36 / GPIO19 | R6 12 k pull-up, C5 100 nF to GND, R5 470 Ω in series to the module |
+
+- Manual download mode: hold BOOT, press and release RESET, release BOOT.
+- SW1 and SW3 have a 1.2 ms RC filter (12 k × 100 nF). It shortens contact
+  bounce but does not remove it; USER1 still needs debouncing in firmware.
+- Do not raise C4 above 100 nF. At power-up IO0 must be high before EN leaves
+  reset: IO0 gets there in about 1.7 ms, EN is released after 3–14 ms. With
+  220 nF the worst-case margin is gone and the module may start in download
+  mode.
+- J5 pin 6 (BOOT) connects to the module pad before R3, so an ESP-Prog is not
+  slowed down by C4.
+- SW2 needs no debouncing: EN rises through R9 and C8 in about 10 ms.
+
 ## R8 modules
 
 On S3 modules with 8 MB PSRAM (`R8`) the module itself uses IO35, IO36 and IO37,
@@ -116,7 +135,7 @@ keep working.
 
 | Pad | Module | Pin | What the board does |
 |---|---|---|---|
-| 27 | both | IO0 / GPIO9 | BOOT button with 12 k pull-up |
+| 27 | both | IO0 / GPIO9 | BOOT button (SW1) with 12 k pull-up |
 | 10 | C6 | GPIO8 | must be high when entering download mode; R12 (12 k to 3V3) provides it. Do not pull this J6 pin low at reset |
 | 35 | C6 | GPIO15 | selects the JTAG source, but only if `EFUSE_JTAG_SEL_ENABLE` is burnt. With default eFuses the level is ignored. The pin has no internal pull, so it floats until firmware drives it |
 | 4, 5 | C6 | GPIO4, GPIO5 | MTMS / MTDI straps; do not drive these J6 pins at reset |
@@ -154,8 +173,37 @@ J5 pin 2 is tied to the 5V rail. An ESP-Prog set to 3.3 V will not power the boa
 ## Assembly
 
 Factory assembly covers the bottom side only: module, FRAM, regulator, USB ESD
-diode, resistors and capacitors. Fitted by hand: VID6608, both buttons, USB
+diode, resistors and capacitors. Fitted by hand: VID6608, the three buttons, USB
 connector, LEDs, C9, all connectors, the S8 sensor and the AHT20 board.
+
+The production files come from the Fabrication Toolkit plugin, which reads
+footprint fields on the board (run Update PCB from Schematic first):
+
+- `LCSC Part` holds the JLCPCB part number. Every factory-fitted part has one.
+- Hand-fitted parts are marked "Exclude from BOM" in the schematic and
+  "Exclude from position files" on the footprint, so they appear in neither
+  file. A new hand-fitted part needs both flags.
+- `FT Rotation Offset` corrects the placement angle of a single part. D1 has 90.
+  This value was derived from the JLCPCB preview and still has to be confirmed
+  there; use 270 if D1 shows upside down.
+
+| Parts | Value | JLCPCB part |
+|---|---|---|
+| C1–C5, C7 | 100 nF 50 V X7R | C49678 |
+| C8 | 1 µF 50 V X7R | C28323 |
+| C10 | 10 µF 25 V X5R | C15850 |
+| C6, C11 | 22 µF 25 V X5R | C45783 |
+| R1, R2 | 5.1 k | C27834 |
+| R3, R5 | 470 Ω | C17710 |
+| R9 | 10 k | C17414 |
+| R10, R11 | 1 k | C17513 |
+| R4, R6, R7, R8, R12 | 12 k | C17444 |
+| U1 | MB85RC04V, SOIC-8 | C8738 |
+| U5 | ESP32-S3-WROOM-1-N8R2 | C2913204 |
+| U6 | AP2114H-3.3 | C150716 |
+| D1 | USBLC6-2SC6 | C7519 |
+
+All passives are 0805 from the JLCPCB basic list.
 
 LED resistors R10 and R11 are 1 kΩ: low brightness from 3.3 V, checked on a
 real LED.
@@ -164,8 +212,19 @@ real LED.
 
 - `kicad-galoped-pcb-v3.kicad_dru` checks the USB data lines: no vias, length
   difference at most 2 mm.
-- USB data, VBUS, CC lines and the parts around the connector are routed by hand
-  and locked. Route the rest around them.
-- Net classes: signals 0.4 mm, 5V and 3V3 0.8 mm, clearance 0.2 mm.
+- USB data, CC lines, the 5V and 3V3 rails and all ground vias are routed by
+  hand and locked. Signals are autorouted around them.
+- When ripping up the autorouted tracks, delete only unlocked items (Edit →
+  Global Deletions, "Unlocked" only). Deleting all tracks also removes the
+  locked power and ground vias.
+- Net classes: signals 0.3 mm with 0.18 mm clearance, 5V and 3V3 0.8 mm with
+  0.2 mm clearance.
+- A rule area under the module forbids tracks and vias where the C6 ground pad
+  lands (see "Footprint").
+- The 3V3 pour under U6 on the bottom layer is the regulator heat spreader. A
+  signal track across it can cut the regulator output off from the rest of the
+  board, so check for unconnected 3V3 items after every autoroute. The same
+  goes for ground: a button or capacitor pad can end up on a pour island with
+  no via.
 - The module antenna overhangs the top board edge. Keep copper and parts away
   from it.
