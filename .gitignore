@@ -30,5 +30,6 @@
 firmware-zigbee/zigbee2mqtt-data
 
 # KiCad
+_autosave*
 /pcb/**/*.lck
 /pcb/**/*-backups

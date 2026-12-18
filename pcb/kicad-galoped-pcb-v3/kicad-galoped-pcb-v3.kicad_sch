@@ -13,113 +13,6 @@
 		(comment 2 "Galoped-C")
 	)
 	(lib_symbols
-		(symbol "Mechanical:MountingHole_Pad"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board yes)
-			(property "Reference" "H"
-				(at 0 6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "MountingHole_Pad"
-				(at 0 4.445 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Mounting Hole with connection"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "mounting hole"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "MountingHole*Pad*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "MountingHole_Pad_0_1"
-				(circle
-					(center 0 1.27)
-					(radius 1.27)
-					(stroke
-						(width 1.27)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "MountingHole_Pad_1_1"
-				(pin input line
-					(at 0 -2.54 90)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Connector:Conn_01x02_Pin"
 			(pin_names
 				(offset 1.016)
@@ -2019,6 +1912,113 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Mechanical:MountingHole_Pad"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(property "Reference" "H"
+				(at 0 6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole_Pad"
+				(at 0 4.445 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Mounting Hole with connection"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*Pad*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "MountingHole_Pad_0_1"
+				(circle
+					(center 0 1.27)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "MountingHole_Pad_1_1"
+				(pin input line
+					(at 0 -2.54 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5368,6 +5368,12 @@
 		(uuid "5598a846-3089-449c-838e-47834a50bed8")
 	)
 	(junction
+		(at 156.21 177.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "64cc25ef-862c-4a47-a6bd-545f65e9303b")
+	)
+	(junction
 		(at 176.53 115.57)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5384,6 +5390,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7fc2df9f-e1f2-4582-87ae-27a67884f04f")
+	)
+	(junction
+		(at 168.91 177.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "883ec9d0-e124-4343-a388-44b0921b2d6c")
 	)
 	(junction
 		(at 147.32 72.39)
@@ -5414,6 +5426,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "af3b190b-0d9e-4453-8d6e-d7c7e544bf6c")
+	)
+	(junction
+		(at 162.56 177.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b30512b7-0264-4172-b4a1-4169650c123d")
 	)
 	(junction
 		(at 102.87 146.05)
@@ -5542,6 +5560,16 @@
 	(no_connect
 		(at 171.45 22.86)
 		(uuid "fffcd08a-999b-40ec-8f5d-0e186d317fdc")
+	)
+	(wire
+		(pts
+			(xy 172.72 177.8) (xy 172.72 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "013fa580-a360-4813-b078-2e47fbde2059")
 	)
 	(wire
 		(pts
@@ -5705,6 +5733,16 @@
 	)
 	(wire
 		(pts
+			(xy 156.21 177.8) (xy 162.56 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e303947-d410-4983-9a66-2a982a3ef59a")
+	)
+	(wire
+		(pts
 			(xy 218.44 144.78) (xy 215.9 144.78)
 		)
 		(stroke
@@ -5755,6 +5793,16 @@
 	)
 	(wire
 		(pts
+			(xy 162.56 177.8) (xy 168.91 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "599e719e-6422-4466-aa64-b8aac40d5411")
+	)
+	(wire
+		(pts
 			(xy 254 149.86) (xy 266.7 149.86)
 		)
 		(stroke
@@ -5762,6 +5810,16 @@
 			(type default)
 		)
 		(uuid "60b83d4b-4359-486b-9724-65081a7ac8ea")
+	)
+	(wire
+		(pts
+			(xy 168.91 177.8) (xy 172.72 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61e6d43f-3160-46a1-8d7b-ee9039213a76")
 	)
 	(wire
 		(pts
@@ -6155,6 +6213,16 @@
 	)
 	(wire
 		(pts
+			(xy 149.86 177.8) (xy 156.21 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc9a1d1c-3a07-4f0d-b2dc-12cab4506135")
+	)
+	(wire
+		(pts
 			(xy 241.3 142.24) (xy 246.38 142.24)
 		)
 		(stroke
@@ -6349,6 +6417,28 @@
 			)
 		)
 	)
+	(global_label "MA4"
+		(shape input)
+		(at 137.16 165.1 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "09622093-e72b-481e-a405-29b20d466aa2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.16 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "SCL"
 		(shape input)
 		(at 153.67 138.43 180)
@@ -6389,6 +6479,28 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "MB3"
+		(shape input)
+		(at 137.16 175.26 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "13bd928d-9f33-4d22-afa3-769f81e60717")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.16 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -7009,6 +7121,28 @@
 			)
 		)
 	)
+	(global_label "MA2"
+		(shape input)
+		(at 120.65 160.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "543374a4-88ec-42b4-ab34-adecf68380cf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 120.65 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "RXD0"
 		(shape input)
 		(at 266.7 64.77 0)
@@ -7185,6 +7319,28 @@
 			)
 		)
 	)
+	(global_label "MA1"
+		(shape input)
+		(at 137.16 157.48 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6c6780ce-dd69-4f51-8bf0-12af7ce0aaa0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.16 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "USB_D-"
 		(shape input)
 		(at 26.67 87.63 180)
@@ -7330,6 +7486,28 @@
 		(uuid "7a61e20b-6308-493f-afe5-e7ffb1d59077")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 58.42 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "MA4"
+		(shape input)
+		(at 120.65 162.56 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7b6b960e-6a07-4e48-8870-5b4c34675215")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 120.65 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7581,6 +7759,28 @@
 			)
 		)
 	)
+	(global_label "MA3"
+		(shape input)
+		(at 137.16 162.56 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8ca39d63-5f83-4de3-807a-670fffb903a8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.16 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "IO7"
 		(shape input)
 		(at 223.52 69.85 180)
@@ -7594,6 +7794,28 @@
 		(uuid "8ca6a09c-e11a-417b-b2cd-e58a99fb5140")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 223.52 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "MB1"
+		(shape input)
+		(at 137.16 170.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "94f59c1d-fdc0-4711-b3f7-f998e4404ddd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.16 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7713,6 +7935,28 @@
 			)
 		)
 	)
+	(global_label "MB3"
+		(shape input)
+		(at 120.65 177.8 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a1f7c36f-b711-462e-90ec-ef97d67f2a07")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 120.65 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "3V3"
 		(shape input)
 		(at 139.7 95.25 180)
@@ -7731,6 +7975,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "MA1"
+		(shape input)
+		(at 120.65 157.48 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a55cdb8c-3feb-4d59-a29c-64ddd4d15b71")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 120.65 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -7823,6 +8089,28 @@
 			)
 		)
 	)
+	(global_label "MB2"
+		(shape input)
+		(at 137.16 172.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ad16ba7f-5551-40c5-99ad-99c28d5f9ce4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.16 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "USB_D+"
 		(shape input)
 		(at 85.09 85.09 180)
@@ -7902,6 +8190,28 @@
 		(uuid "b2c1df2b-057a-4fcf-ad14-64064ebd1b90")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 54.8133 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "MA3"
+		(shape input)
+		(at 120.65 165.1 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b6a4e70f-d49c-46d9-8d34-0cf3c123497b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 120.65 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8061,6 +8371,50 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "EN"
+		(shape input)
+		(at 177.8 63.5 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c36aec47-1256-4613-a42d-c197fed9fa03")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 177.8 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "MB4"
+		(shape input)
+		(at 120.65 175.26 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cb255e9a-247d-4593-9afa-06736e6914cd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 120.65 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -8241,6 +8595,50 @@
 			)
 		)
 	)
+	(global_label "MB1"
+		(shape input)
+		(at 120.65 170.18 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e63a7382-c9ba-4b2b-8be9-2b60856bdce9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 120.65 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "MB2"
+		(shape input)
+		(at 120.65 172.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e6cd1e91-3b9a-462f-9be5-6c92d920e449")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 120.65 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "SCL"
 		(shape input)
 		(at 48.26 168.91 0)
@@ -8259,6 +8657,28 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "MA2"
+		(shape input)
+		(at 137.16 160.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f1367e41-2d0f-443e-917a-9a0a6159c802")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.16 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -8364,6 +8784,28 @@
 		(uuid "f99fe2d1-8608-4547-9a78-759b487bcc08")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 223.52 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "MB4"
+		(shape input)
+		(at 137.16 177.8 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f9d3a123-e025-4b93-b162-eda8a82c1782")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.16 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10529,7 +10971,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "5c829b96-719b-4b42-9b63-cbaa1112ab8e")
-		(property "Reference" "SW2"
+		(property "Reference" "SW3"
 			(at 151.13 80.01 0)
 			(effects
 				(font
@@ -10583,7 +11025,7 @@
 		(instances
 			(project "kicad-galoped-pcb-v3"
 				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
-					(reference "SW2")
+					(reference "SW3")
 					(unit 1)
 				)
 			)
@@ -11022,6 +11464,136 @@
 			(project "kicad-galoped-pcb-v3"
 				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
 					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 156.21 175.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "69d2d3c8-41df-46c5-9de1-e42a202df425")
+		(property "Reference" "H2"
+			(at 156.21 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.5mm_Pad"
+			(at 156.21 170.815 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
+			(at 156.21 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 156.21 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 156.21 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b0f50019-b0b6-4dbb-be5e-121c56f4eb3f")
+		)
+		(instances
+			(project "kicad-galoped-pcb-v3"
+				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDREF")
+		(at 172.72 180.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6df10867-19c0-4fa3-9791-accb99489434")
+		(property "Reference" "#PWR034"
+			(at 172.72 186.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 172.72 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 172.72 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDREF\" , reference supply ground"
+			(at 172.72 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ca29ad61-f25c-487f-a5de-cac62e60a6da")
+		)
+		(instances
+			(project "kicad-galoped-pcb-v3"
+				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -11533,6 +12105,71 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 162.56 175.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "837b909d-c553-44f6-a691-e5809f57dd50")
+		(property "Reference" "H3"
+			(at 162.56 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.5mm_Pad"
+			(at 162.56 170.815 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
+			(at 162.56 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 162.56 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 162.56 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fa5b7c20-309c-46d6-b32e-d3162192bd32")
+		)
+		(instances
+			(project "kicad-galoped-pcb-v3"
+				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:LED")
 		(at 187.96 147.32 90)
 		(unit 1)
@@ -11957,6 +12594,71 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 168.91 175.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b74eb7d-1b56-4d0b-bafa-17206ee1a941")
+		(property "Reference" "H4"
+			(at 168.91 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.5mm_Pad"
+			(at 168.91 170.815 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
+			(at 168.91 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 168.91 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "209ca3fb-3b4b-4909-a232-7c9ed41d9c9f")
+		)
+		(instances
+			(project "kicad-galoped-pcb-v3"
+				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GNDREF")
 		(at 38.1 26.67 90)
 		(unit 1)
@@ -12085,6 +12787,73 @@
 			(project "kicad-galoped-pcb-v3"
 				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
 					(reference "#PWR032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDREF")
+		(at 187.96 63.5 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "985e6648-1f85-4e0b-95bd-86e43b686776")
+		(property "Reference" "#PWR035"
+			(at 194.31 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 191.77 63.4999 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 187.96 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDREF\" , reference supply ground"
+			(at 187.96 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "07507d9e-ce4f-4888-8b84-762cacadc29b")
+		)
+		(instances
+			(project "kicad-galoped-pcb-v3"
+				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -12850,6 +13619,71 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 149.86 175.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "aef6ebe7-7e1e-4c24-b72d-dff1c0246bff")
+		(property "Reference" "H1"
+			(at 149.86 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.5mm_Pad"
+			(at 149.86 170.815 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
+			(at 149.86 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 149.86 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 149.86 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0e450b51-7196-4444-a63b-3d2d401a8662")
+		)
+		(instances
+			(project "kicad-galoped-pcb-v3"
+				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 187.96 139.7 0)
 		(unit 1)
@@ -13068,6 +13902,75 @@
 			(project "kicad-galoped-pcb-v3"
 				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
 					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 182.88 63.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "beafb815-c15a-4981-a215-08502200b0a5")
+		(property "Reference" "SW2"
+			(at 180.34 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "RESET"
+			(at 180.34 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "pws-kicad-lib:SW_Tact_3x6mm_H4.5mm_SMD"
+			(at 182.88 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 182.88 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 182.88 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f05ed96b-0924-46e4-9b67-1a1cabe8513c")
+		)
+		(pin "2"
+			(uuid "e438d315-bd18-46c1-a932-1bf8c37695b3")
+		)
+		(instances
+			(project "kicad-galoped-pcb-v3"
+				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
+					(reference "SW2")
 					(unit 1)
 				)
 			)
@@ -14296,751 +15199,6 @@
 			(project "kicad-galoped-pcb-v3"
 				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
 					(reference "#PWR013")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "MA1"
-		(shape input)
-		(at 120.65 157.48 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a55cdb8c-3feb-4d59-a29c-64ddd4d15b71")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 120.65 157.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MA1"
-		(shape input)
-		(at 137.16 157.48 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6c6780ce-dd69-4f51-8bf0-12af7ce0aaa0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 137.16 157.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MA2"
-		(shape input)
-		(at 120.65 160.02 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "543374a4-88ec-42b4-ab34-adecf68380cf")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 120.65 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MA2"
-		(shape input)
-		(at 137.16 160.02 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f1367e41-2d0f-443e-917a-9a0a6159c802")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 137.16 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MA3"
-		(shape input)
-		(at 120.65 165.1 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b6a4e70f-d49c-46d9-8d34-0cf3c123497b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 120.65 165.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MA3"
-		(shape input)
-		(at 137.16 162.56 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8ca39d63-5f83-4de3-807a-670fffb903a8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 137.16 162.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MA4"
-		(shape input)
-		(at 120.65 162.56 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7b6b960e-6a07-4e48-8870-5b4c34675215")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 120.65 162.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MA4"
-		(shape input)
-		(at 137.16 165.1 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "09622093-e72b-481e-a405-29b20d466aa2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 137.16 165.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MB1"
-		(shape input)
-		(at 120.65 170.18 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e63a7382-c9ba-4b2b-8be9-2b60856bdce9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 120.65 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MB1"
-		(shape input)
-		(at 137.16 170.18 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "94f59c1d-fdc0-4711-b3f7-f998e4404ddd")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 137.16 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MB2"
-		(shape input)
-		(at 120.65 172.72 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e6cd1e91-3b9a-462f-9be5-6c92d920e449")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 120.65 172.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MB2"
-		(shape input)
-		(at 137.16 172.72 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ad16ba7f-5551-40c5-99ad-99c28d5f9ce4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 137.16 172.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MB3"
-		(shape input)
-		(at 120.65 177.8 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a1f7c36f-b711-462e-90ec-ef97d67f2a07")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 120.65 177.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MB3"
-		(shape input)
-		(at 137.16 175.26 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "13bd928d-9f33-4d22-afa3-769f81e60717")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 137.16 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MB4"
-		(shape input)
-		(at 120.65 175.26 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "cb255e9a-247d-4593-9afa-06736e6914cd")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 120.65 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "MB4"
-		(shape input)
-		(at 137.16 177.8 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f9d3a123-e025-4b93-b162-eda8a82c1782")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 137.16 177.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad")
-		(at 149.86 175.26 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "aef6ebe7-7e1e-4c24-b72d-dff1c0246bff")
-		(property "Reference" "H1"
-			(at 149.86 168.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MountingHole_2.5mm_Pad"
-			(at 149.86 170.815 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
-			(at 149.86 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 149.86 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole with connection"
-			(at 149.86 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "0e450b51-7196-4444-a63b-3d2d401a8662")
-		)
-		(instances
-			(project "kicad-galoped-pcb-v3"
-				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
-					(reference "H1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad")
-		(at 156.21 175.26 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "69d2d3c8-41df-46c5-9de1-e42a202df425")
-		(property "Reference" "H2"
-			(at 156.21 168.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MountingHole_2.5mm_Pad"
-			(at 156.21 170.815 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
-			(at 156.21 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 156.21 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole with connection"
-			(at 156.21 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b0f50019-b0b6-4dbb-be5e-121c56f4eb3f")
-		)
-		(instances
-			(project "kicad-galoped-pcb-v3"
-				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
-					(reference "H2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad")
-		(at 162.56 175.26 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "837b909d-c553-44f6-a691-e5809f57dd50")
-		(property "Reference" "H3"
-			(at 162.56 168.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MountingHole_2.5mm_Pad"
-			(at 162.56 170.815 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
-			(at 162.56 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 162.56 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole with connection"
-			(at 162.56 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "fa5b7c20-309c-46d6-b32e-d3162192bd32")
-		)
-		(instances
-			(project "kicad-galoped-pcb-v3"
-				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
-					(reference "H3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad")
-		(at 168.91 175.26 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "8b74eb7d-1b56-4d0b-bafa-17206ee1a941")
-		(property "Reference" "H4"
-			(at 168.91 168.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MountingHole_2.5mm_Pad"
-			(at 168.91 170.815 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
-			(at 168.91 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 168.91 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole with connection"
-			(at 168.91 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "209ca3fb-3b4b-4909-a232-7c9ed41d9c9f")
-		)
-		(instances
-			(project "kicad-galoped-pcb-v3"
-				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
-					(reference "H4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 149.86 177.8) (xy 156.21 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dc9a1d1c-3a07-4f0d-b2dc-12cab4506135")
-	)
-	(wire
-		(pts
-			(xy 156.21 177.8) (xy 162.56 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4e303947-d410-4983-9a66-2a982a3ef59a")
-	)
-	(wire
-		(pts
-			(xy 162.56 177.8) (xy 168.91 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "599e719e-6422-4466-aa64-b8aac40d5411")
-	)
-	(wire
-		(pts
-			(xy 168.91 177.8) (xy 172.72 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "61e6d43f-3160-46a1-8d7b-ee9039213a76")
-	)
-	(junction
-		(at 156.21 177.8)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "64cc25ef-862c-4a47-a6bd-545f65e9303b")
-	)
-	(junction
-		(at 162.56 177.8)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b30512b7-0264-4172-b4a1-4169650c123d")
-	)
-	(junction
-		(at 168.91 177.8)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "883ec9d0-e124-4343-a388-44b0921b2d6c")
-	)
-	(wire
-		(pts
-			(xy 172.72 177.8) (xy 172.72 180.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "013fa580-a360-4813-b078-2e47fbde2059")
-	)
-	(symbol
-		(lib_id "power:GNDREF")
-		(at 172.72 180.34 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "6df10867-19c0-4fa3-9791-accb99489434")
-		(property "Reference" "#PWR034"
-			(at 172.72 186.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 172.72 185.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 172.72 180.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 180.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDREF\" , reference supply ground"
-			(at 172.72 180.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "ca29ad61-f25c-487f-a5de-cac62e60a6da")
-		)
-		(instances
-			(project "kicad-galoped-pcb-v3"
-				(path "/2afa3dac-416f-4cdc-99db-031493ab98d0"
-					(reference "#PWR034")
 					(unit 1)
 				)
 			)
