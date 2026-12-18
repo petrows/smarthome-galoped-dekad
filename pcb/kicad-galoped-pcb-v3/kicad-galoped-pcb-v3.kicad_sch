@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "GALOPED Ausf.C (v3)")
-		(date "2026-12-16")
+		(date "2026-12-18")
 		(rev "3.0")
 		(company "petro.ws")
 		(comment 1 "ESP32 S3/C6 direct USB version")
