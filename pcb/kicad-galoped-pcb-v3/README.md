@@ -157,8 +157,8 @@ Factory assembly covers the bottom side only: module, FRAM, regulator, USB ESD
 diode, resistors and capacitors. Fitted by hand: VID6608, both buttons, USB
 connector, LEDs, C9, all connectors, the S8 sensor and the AHT20 board.
 
-LED resistors R10 and R11 are 470 Ω. For low brightness from 3.3 V use
-1–2.2 kΩ with red, yellow or standard green LEDs.
+LED resistors R10 and R11 are 1 kΩ: low brightness from 3.3 V, checked on a
+real LED.
 
 ## Layout rules
 

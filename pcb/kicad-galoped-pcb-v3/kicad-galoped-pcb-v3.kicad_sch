@@ -11770,7 +11770,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "1K"
 			(at 201.93 140.9699 0)
 			(effects
 				(font
@@ -12706,7 +12706,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "1K"
 			(at 190.5 140.9699 0)
 			(effects
 				(font
