@@ -75,10 +75,10 @@
 // If RGB backlight is used, it will have 40 LED's
 #define WS2812_LEDS 40
 
-// Template defaults, apply on flash reset
+// Defaults, apply on flash reset
 // Apply default backlight options, i.e. color and level
 // Default color: #4D3912
-#define GALOPED_TEMPLATE_CMD "Power1 ON|Dimmer1 30|Color1 4D3912"
+#define GALOPED_DEFAULT_CMD "Power1 ON;Dimmer1 30;Color1 4D3912"
 
 // Define chipset here
 #if CONFIG_IDF_TARGET_ESP32
@@ -133,71 +133,44 @@
 #   define GALOPED_BACKLIGHT GALOPED_BACKLIGHT_RGB // Default is RGB
 #endif
 
-// Generate our template (ESP32 and ESP32C6 require different)
-// ESP32-WROOM32
-#ifdef GALOPED_PLATFORM_ESP32
-#if GALOPED_BACKLIGHT == GALOPED_BACKLIGHT_RGB
-#define GALOPED_TEMPLATE_BACKLIGHT "0,1376"
-#endif
-#if GALOPED_BACKLIGHT == GALOPED_BACKLIGHT_RETRO
-#define GALOPED_TEMPLATE_BACKLIGHT "416,0"
-#endif
-#if GALOPED_AXIS == 1
-#define GALOPED_TEMPLATE_AXIS_2 "1,1"
-#endif
-#if GALOPED_AXIS == 2
-#define GALOPED_TEMPLATE_AXIS_2 "12161,12193"
-#endif
-
-#define USER_TEMPLATE "{\"NAME\":\"Galoped\",\"GPIO\":[1,1,1,1,1,1,1,1,1,1," GALOPED_TEMPLATE_BACKLIGHT ",1600,1632,1,1,0,640,608,1,0,1,12160,12192,0,0,0,0," GALOPED_TEMPLATE_AXIS_2 ",32,1,1,0,0,1],\"FLAG\":0,\"BASE\":1,\"CMND\":\"" GALOPED_TEMPLATE_CMD "\"}"
-
-#endif // GALOPED_PLATFORM_ESP32
-
-// ESP32-C6
-#ifdef GALOPED_PLATFORM_ESP32C6
-#if GALOPED_BACKLIGHT != GALOPED_BACKLIGHT_RGB
-#error "ESP32-C6 has RGB backlight only"
-#endif
-#if GALOPED_AXIS == 1
-#define GALOPED_TEMPLATE_AXIS_1 "12160"
-#define GALOPED_TEMPLATE_AXIS_2 "12192,1,1"
-#endif
-#if GALOPED_AXIS == 2
-#define GALOPED_TEMPLATE_AXIS_1 "12160"
-#define GALOPED_TEMPLATE_AXIS_2 "12192,12161,12193"
-#endif
-
-#define USER_TEMPLATE "{\"NAME\":\"Galoped-s\",\"ARCH\":\"ESP32C6\",\"GPIO\":[1600,1632,608,640,1,1,1376,1,1377,32,0,0,0,0," GALOPED_TEMPLATE_AXIS_1 ",544,0,0," GALOPED_TEMPLATE_AXIS_2 ",1,0,0,0,0,0,0,0,12193,32],\"FLAG\":0,\"BASE\":1,\"CMND\":\"" GALOPED_TEMPLATE_CMD "\"}"
-
-#endif // GALOPED_PLATFORM_ESP32C6
-
-// ESP32-S3
-// SuperMini module, installed at the same footprint as ESP32-C6 (aligned to USB side).
-// S3 has 9 pins per side (C6: 10), GPIO numbers differ at the same positions.
-// Template layout: 38 entries, GPIO0-21 followed by GPIO33-48.
-#ifdef GALOPED_PLATFORM_ESP32S3
-
-#if GALOPED_BACKLIGHT != GALOPED_BACKLIGHT_RGB
-#error "ESP32-S3 has RGB backlight only"
-#endif
-#if GALOPED_AXIS == 1
-#define GALOPED_TEMPLATE_AXIS_1 "12160"
-#define GALOPED_TEMPLATE_AXIS_2 "12192,1,1"
-#endif
-#if GALOPED_AXIS == 2
-#define GALOPED_TEMPLATE_AXIS_1 "12160"
-#define GALOPED_TEMPLATE_AXIS_2 "12192,12161,12193"
-#endif
-
-// GPIO: 0=user, 1/2=S8 TX/RX, 3/4=I2C SCL/SDA, 5/6=user, 7=WS2812 backlight, 8=button,
-//       9=motor A step, 10=user, 11=motor A dir, 12/13=motor B step/dir,
-//       14-21 and 33-47 unused (19/20 are USB), 48=on-board WS2812
-#define USER_TEMPLATE "{\"NAME\":\"Galoped-s3\",\"ARCH\":\"ESP32S3\",\"GPIO\":[1,1600,1632,608,640,1,1,1376,32," GALOPED_TEMPLATE_AXIS_1 ",1," GALOPED_TEMPLATE_AXIS_2 ",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1377],\"FLAG\":0,\"BASE\":1,\"CMND\":\"" GALOPED_TEMPLATE_CMD "\"}"
-
-#endif // GALOPED_PLATFORM_ESP32S3
-
-// Activate template on reset/flash new
+// Device pin configuration
+// RGB versions use the modules built into Tasmota (GALOPED_MONO / GALOPED_BIAX,
+// defined per chip in tasmota/include/tasmota_template.h): ESP32, ESP32-C6, ESP32-S3
 #undef MODULE
+#undef FALLBACK_MODULE
+
+#if GALOPED_BACKLIGHT == GALOPED_BACKLIGHT_RGB
+
+#if GALOPED_AXIS == 1
+#define MODULE GALOPED_MONO
+#elif GALOPED_AXIS == 2
+#define MODULE GALOPED_BIAX
+#else
+#error "Unsupported GALOPED_AXIS value"
+#endif
+// Keep the same module, if boot-loop protection resets the device
+#define FALLBACK_MODULE MODULE
+
+// Apply defaults on flash reset
+#undef USER_BACKLOG
+#define USER_BACKLOG GALOPED_DEFAULT_CMD
+
+#else // GALOPED_BACKLIGHT_RETRO
+
+// Retro (PWM backlight) version has no built-in module, it is still a user template
+#ifndef GALOPED_PLATFORM_ESP32
+#error "Retro backlight is supported on ESP32 only"
+#endif
+#if GALOPED_AXIS != 1
+#error "Retro backlight is supported on single-axis version only"
+#endif
+
+#define USER_TEMPLATE "{\"NAME\":\"Galoped\",\"GPIO\":[1,1,1,1,1,1,1,1,1,1,416,0,1600,1632,1,1,0,640,608,1,0,1,12160,12192,0,0,0,0,1,1,32,1,1,0,0,1],\"FLAG\":0,\"BASE\":1,\"CMND\":\"" GALOPED_DEFAULT_CMD "\"}"
+
+// Activate template on reset/flash new, and keep it on boot-loop protection reset
 #define MODULE USER_MODULE
+#define FALLBACK_MODULE USER_MODULE
+
+#endif // GALOPED_BACKLIGHT
 
 #endif  // _USER_CONFIG_OVERRIDE_H_
