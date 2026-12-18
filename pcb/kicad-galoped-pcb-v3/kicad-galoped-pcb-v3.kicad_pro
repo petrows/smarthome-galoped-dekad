@@ -124,7 +124,7 @@
       "rules": {
         "max_error": 0.005,
         "min_clearance": 0.15,
-        "min_connection": 0.2,
+        "min_connection": 0.127,
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
         "min_hole_clearance": 0.1818,
@@ -472,6 +472,70 @@
       "wire_dangling": "error"
     }
   },
+  "kicad_routing_tools": {
+    "fab_floor_origin": {
+      "min_hole_clearance": 0.1818,
+      "min_through_hole_diameter": 0.3,
+      "min_track_width": 0.127,
+      "min_via_annular_width": 0.13,
+      "min_via_diameter": 0.5
+    },
+    "power_widths": {
+      "3V3": 0.8,
+      "5V": 0.8,
+      "GND": 0.5
+    },
+    "records_rev": 4,
+    "repo_rules": {
+      "min_via_drill": 0.3
+    },
+    "route_laps": [
+      {
+        "attackers": {},
+        "gained": [
+          "3V3",
+          "5V",
+          "BOOT",
+          "EN",
+          "IO15",
+          "IO16",
+          "IO17",
+          "IO18",
+          "IO36",
+          "IO37",
+          "IO4",
+          "IO41",
+          "IO5",
+          "IO6",
+          "IO7",
+          "IO8",
+          "LINK",
+          "MA-CW",
+          "MA-F",
+          "MB-CW",
+          "MB-F",
+          "Net-(C4-Pad1)",
+          "Net-(C5-Pad1)",
+          "Net-(D2-A)",
+          "Net-(D3-A)",
+          "Net-(J2-Pin_1)",
+          "Net-(J2-Pin_2)",
+          "Net-(J2-Pin_3)",
+          "Net-(J2-Pin_4)",
+          "Net-(J3-Pin_1)",
+          "Net-(J3-Pin_2)",
+          "Net-(J3-Pin_3)",
+          "Net-(J3-Pin_4)",
+          "RXD0",
+          "SCL",
+          "SDA",
+          "TXD0"
+        ],
+        "lost": [],
+        "verdict": "accept"
+      }
+    ]
+  },
   "libraries": {
     "pinned_footprint_libs": [
       "PWS",
@@ -501,7 +565,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.127,
+        "track_width": 0.3,
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
@@ -666,69 +730,5 @@
       "Root"
     ]
   ],
-  "text_variables": {},
-  "kicad_routing_tools": {
-    "fab_floor_origin": {
-      "min_track_width": 0.127,
-      "min_via_diameter": 0.5,
-      "min_via_annular_width": 0.13,
-      "min_through_hole_diameter": 0.3,
-      "min_hole_clearance": 0.1818
-    },
-    "records_rev": 4,
-    "repo_rules": {
-      "min_via_drill": 0.3
-    },
-    "route_laps": [
-      {
-        "lost": [],
-        "gained": [
-          "3V3",
-          "5V",
-          "BOOT",
-          "EN",
-          "IO15",
-          "IO16",
-          "IO17",
-          "IO18",
-          "IO36",
-          "IO37",
-          "IO4",
-          "IO41",
-          "IO5",
-          "IO6",
-          "IO7",
-          "IO8",
-          "LINK",
-          "MA-CW",
-          "MA-F",
-          "MB-CW",
-          "MB-F",
-          "Net-(C4-Pad1)",
-          "Net-(C5-Pad1)",
-          "Net-(D2-A)",
-          "Net-(D3-A)",
-          "Net-(J2-Pin_1)",
-          "Net-(J2-Pin_2)",
-          "Net-(J2-Pin_3)",
-          "Net-(J2-Pin_4)",
-          "Net-(J3-Pin_1)",
-          "Net-(J3-Pin_2)",
-          "Net-(J3-Pin_3)",
-          "Net-(J3-Pin_4)",
-          "RXD0",
-          "SCL",
-          "SDA",
-          "TXD0"
-        ],
-        "verdict": "accept",
-        "attackers": {}
-      }
-    ],
-    "power_widths": {
-      "3V3": 0.8,
-      "5V": 0.8,
-      "GND": 0.5
-    }
-  }
+  "text_variables": {}
 }
