@@ -1,0 +1,2 @@
+# Default target: classic ESP32 (ESP32-WROOM-32), change with `idf.py set-target`
+CONFIG_IDF_TARGET="esp32"
