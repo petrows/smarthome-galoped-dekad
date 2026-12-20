@@ -4,9 +4,15 @@ on:
 jobs:
   build-firmware:
     runs-on: self-hosted
+    # Stock Python image, PlatformIO is installed by the job (same as upstream Tasmota CI)
     container:
-      image: ghcr.io/petrows/platformio:v4
+      image: python:3.13
       options: -u 2025:2025
+    env:
+      # PlatformIO Core (pioarduino fork) version
+      PIOARDUINO_VERSION: '6.2.0'
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: '1'
     strategy:
       matrix:
         include:
@@ -35,24 +41,36 @@ jobs:
       - name: Set outputs
         id: vars
         run: echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
-      - uses: actions/cache@v5
+      # PlatformIO core: platforms, toolchains and download cache.
+      # Shared between models of the same env, renewed when platform config changes.
+      - name: Cache PlatformIO core
+        uses: actions/cache@v5
         with:
           path: |
             ~/.cache/pip
-            ~/.platformio/.cache
-            ~/.platformio/dist
-            firmware-wifi/tasmota/.cache
-          key: pio-${{ matrix.pioenv }}-${{ matrix.model }}
+            ~/.platformio
+          key: pio-core-${{ matrix.pioenv }}-${{ hashFiles('firmware-wifi/tasmota/platformio*.ini') }}
+          restore-keys: |
+            pio-core-${{ matrix.pioenv }}-
+      # Compiled objects (build_cache_dir in Tasmota platformio.ini).
+      # Saved on every commit, restored from the most recent one.
+      - name: Cache build objects
+        uses: actions/cache@v5
+        with:
+          path: firmware-wifi/tasmota/.cache
+          key: pio-build-${{ matrix.pioenv }}-${{ matrix.model }}-${{ github.sha }}
+          restore-keys: |
+            pio-build-${{ matrix.pioenv }}-${{ matrix.model }}-
+      - name: Install PlatformIO Core
+        run: |
+          pip install --user "pioarduino==${PIOARDUINO_VERSION}"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Build firmware
         run: |
-            echo "::group::pio ci"
-            # See Dockerfile for static environment
-            export CI=true
-            # Define FW version (replace in cpp file vs define to keep cache warm)
-            sed -i 's/##VERSION##/${{ steps.vars.outputs.sha_short }}/' firmware-wifi/tasmota/tasmota/tasmota_xdrv_driver/xdrv_110_0_galoped_version.ino
-            # Build for each model
-            ./bin/build.sh ${{ matrix.chip }} ${{ matrix.pioenv }} ${{ matrix.model }}
-            echo "::endgroup::"
+          # Define FW version (replace in cpp file vs define to keep cache warm)
+          sed -i 's/##VERSION##/${{ steps.vars.outputs.sha_short }}/' firmware-wifi/tasmota/tasmota/tasmota_xdrv_driver/xdrv_110_0_galoped_version.ino
+          # Build requested model
+          ./bin/build.sh ${{ matrix.chip }} ${{ matrix.pioenv }} ${{ matrix.model }}
       - name: Archive firmware file
         uses: actions/upload-artifact@v7
         with:
