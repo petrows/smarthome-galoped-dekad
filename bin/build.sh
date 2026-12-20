@@ -3,16 +3,39 @@
 CHIP=$1
 BUILD_ENV=$2
 VARIANT=$3
+VERSION=${4:-1}
 
 if [[ -z "$CHIP" ]] || [[ -z "$BUILD_ENV" ]] || [[ -z "$VARIANT" ]]; then
-    echo "Usage: $0 <chipset> <env> <variant>"
+    echo "Usage: $0 <chipset> <env> <variant> [version]"
     echo "Chipset: esp32, esp32c6, esp32s3 (fw name only)"
     echo "Env: tasmota32, tasmota32c6, tasmota32s3 (build arg)"
     echo "Variant: fw variant (features will be read from name, fw-name: biax-rgb, moax-rgb, moax-retro)"
+    echo "Version: hardware (PCB) version: 1 (default, legacy boards) or 3 (esp32s3 / esp32c6 only)"
     exit 1
 fi
 
-echo "Building firmware for cipset: $CHIP, env: $BUILD_ENV, variant: $VARIANT"
+case "$VERSION" in
+  1)
+    FW_NAME=galoped-wifi-firmware-${CHIP}-${VARIANT}
+    ;;
+  3)
+    if [[ "$CHIP" != "esp32s3" ]] && [[ "$CHIP" != "esp32c6" ]]; then
+        echo "Error: version 3 is supported on esp32s3 and esp32c6 only"
+        exit 2
+    fi
+    if [[ "$VARIANT" = "moax-retro" ]]; then
+        echo "Error: version 3 has no retro variant"
+        exit 2
+    fi
+    FW_NAME=galoped-c-wifi-firmware-${CHIP}-${VARIANT}
+    ;;
+  *)
+    echo "Error: unknown version ${VERSION}"
+    exit 2
+    ;;
+esac
+
+echo "Building firmware for cipset: $CHIP, env: $BUILD_ENV, variant: $VARIANT, version: $VERSION"
 
 case "$VARIANT" in
   biax-rgb)
@@ -30,9 +53,9 @@ case "$VARIANT" in
     ;;
 esac
 
-echo "PLATFORMIO_BUILD_FLAGS = ${PLATFORMIO_BUILD_FLAGS}"
+export PLATFORMIO_BUILD_FLAGS="${PLATFORMIO_BUILD_FLAGS} -DGALOPED_VERSION=${VERSION}"
 
-FW_NAME=galoped-wifi-firmware-${CHIP}-${VARIANT}
+echo "PLATFORMIO_BUILD_FLAGS = ${PLATFORMIO_BUILD_FLAGS}"
 
 cd firmware-wifi/tasmota
 

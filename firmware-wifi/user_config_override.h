@@ -96,6 +96,20 @@
 #endif
 
 // Defined Galoped models for pre-configuration
+// Hardware (PCB) version:
+//   1 - Galoped-S: ESP32 DevKit / ESP32-C6 / ESP32-S3 SuperMini boards (PCB v1 and v2)
+//   3 - Galoped-C: ESP32-S3-WROOM-1 / ESP32-C6-WROOM-1 module on board (PCB v3)
+#ifndef GALOPED_VERSION
+#   define GALOPED_VERSION 1  // Default is the legacy board
+#endif
+#if GALOPED_VERSION == 3
+#   if !defined(GALOPED_PLATFORM_ESP32S3) && !defined(GALOPED_PLATFORM_ESP32C6)
+#       error "Galoped v3 is supported on ESP32-S3 and ESP32-C6 only"
+#   endif
+#elif GALOPED_VERSION != 1
+#   error "Unsupported GALOPED_VERSION value (1 or 3)"
+#endif
+
 // Axis count (1 or 2)
 #ifndef GALOPED_AXIS
 #   define GALOPED_AXIS 1  // Default is single-axis
@@ -134,16 +148,26 @@
 #endif
 
 // Device pin configuration
-// RGB versions use the modules built into Tasmota (GALOPED_MONO / GALOPED_BIAX,
-// defined per chip in tasmota/include/tasmota_template.h): ESP32, ESP32-C6, ESP32-S3
+// RGB versions use the modules built into Tasmota, defined per chip in
+// tasmota/include/tasmota_template.h:
+//   v1: GALOPED_MONO / GALOPED_BIAX ("Galoped-S"): ESP32, ESP32-C6, ESP32-S3
+//   v3: GALOPED_C_MONO / GALOPED_C_BIAX ("Galoped-C"): ESP32-C6, ESP32-S3
 #undef MODULE
 
 #if GALOPED_BACKLIGHT == GALOPED_BACKLIGHT_RGB
 
 #if GALOPED_AXIS == 1
-#define MODULE GALOPED_MONO
+#   if GALOPED_VERSION == 3
+#       define MODULE GALOPED_C_MONO
+#   else
+#       define MODULE GALOPED_MONO
+#   endif
 #elif GALOPED_AXIS == 2
-#define MODULE GALOPED_BIAX
+#   if GALOPED_VERSION == 3
+#       define MODULE GALOPED_C_BIAX
+#   else
+#       define MODULE GALOPED_BIAX
+#   endif
 #else
 #error "Unsupported GALOPED_AXIS value"
 #endif
@@ -160,6 +184,9 @@
 #endif
 #if GALOPED_AXIS != 1
 #error "Retro backlight is supported on single-axis version only"
+#endif
+#if GALOPED_VERSION != 1
+#error "Retro backlight is supported on v1 hardware only"
 #endif
 
 #define USER_TEMPLATE "{\"NAME\":\"Galoped\",\"GPIO\":[1,1,1,1,1,1,1,1,1,1,416,0,1600,1632,1,1,0,640,608,1,0,1,12160,12192,0,0,0,0,1,1,32,1,1,0,0,1],\"FLAG\":0,\"BASE\":1,\"CMND\":\"" GALOPED_DEFAULT_CMD "\"}"

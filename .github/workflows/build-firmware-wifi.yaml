@@ -16,23 +16,45 @@ jobs:
     strategy:
       matrix:
         include:
-          # Legacy versions: v1 and v2
+          # Legacy boards (Galoped-S): v1 and v2
           - chip: esp32
             model: biax-rgb
             pioenv: tasmota32
+            version: 1
           - chip: esp32
             model: moax-rgb
             pioenv: tasmota32
+            version: 1
           - chip: esp32
             model: moax-retro
             pioenv: tasmota32
+            version: 1
           - chip: esp32c6
             model: biax-rgb
             pioenv: tasmota32c6
+            version: 1
           - chip: esp32s3
             model: biax-rgb
             pioenv: tasmota32s3
-    name: Firmware WiFi ${{ matrix.chip }} - ${{ matrix.model }}
+            version: 1
+          # Galoped-C: v3 board
+          - chip: esp32s3
+            model: biax-rgb
+            pioenv: tasmota32s3
+            version: 3
+          - chip: esp32s3
+            model: moax-rgb
+            pioenv: tasmota32s3
+            version: 3
+          - chip: esp32c6
+            model: biax-rgb
+            pioenv: tasmota32c6
+            version: 3
+          - chip: esp32c6
+            model: moax-rgb
+            pioenv: tasmota32c6
+            version: 3
+    name: Firmware WiFi v${{ matrix.version }} ${{ matrix.chip }} - ${{ matrix.model }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -58,9 +80,9 @@ jobs:
         uses: actions/cache@v5
         with:
           path: firmware-wifi/tasmota/.cache
-          key: pio-build-${{ matrix.pioenv }}-${{ matrix.model }}-${{ github.sha }}
+          key: pio-build-${{ matrix.pioenv }}-${{ matrix.model }}-v${{ matrix.version }}-${{ github.sha }}
           restore-keys: |
-            pio-build-${{ matrix.pioenv }}-${{ matrix.model }}-
+            pio-build-${{ matrix.pioenv }}-${{ matrix.model }}-v${{ matrix.version }}-
       - name: Install PlatformIO Core
         run: |
           pip install --user "pioarduino==${PIOARDUINO_VERSION}"
@@ -70,9 +92,9 @@ jobs:
           # Define FW version (replace in cpp file vs define to keep cache warm)
           sed -i 's/##VERSION##/${{ steps.vars.outputs.sha_short }}/' firmware-wifi/tasmota/tasmota/tasmota_xdrv_driver/xdrv_110_0_galoped_version.ino
           # Build requested model
-          ./bin/build.sh ${{ matrix.chip }} ${{ matrix.pioenv }} ${{ matrix.model }}
+          ./bin/build.sh ${{ matrix.chip }} ${{ matrix.pioenv }} ${{ matrix.model }} ${{ matrix.version }}
       - name: Archive firmware file
         uses: actions/upload-artifact@v7
         with:
-          name: firmware-wifi-${{ matrix.chip }}-${{ matrix.model }}
+          name: firmware-wifi-v${{ matrix.version }}-${{ matrix.chip }}-${{ matrix.model }}
           path: firmware-wifi/galoped-*.bin
