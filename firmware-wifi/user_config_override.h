@@ -137,7 +137,6 @@
 // RGB versions use the modules built into Tasmota (GALOPED_MONO / GALOPED_BIAX,
 // defined per chip in tasmota/include/tasmota_template.h): ESP32, ESP32-C6, ESP32-S3
 #undef MODULE
-#undef FALLBACK_MODULE
 
 #if GALOPED_BACKLIGHT == GALOPED_BACKLIGHT_RGB
 
@@ -148,8 +147,6 @@
 #else
 #error "Unsupported GALOPED_AXIS value"
 #endif
-// Keep the same module, if boot-loop protection resets the device
-#define FALLBACK_MODULE MODULE
 
 // Apply defaults on flash reset
 #undef USER_BACKLOG
@@ -167,9 +164,8 @@
 
 #define USER_TEMPLATE "{\"NAME\":\"Galoped\",\"GPIO\":[1,1,1,1,1,1,1,1,1,1,416,0,1600,1632,1,1,0,640,608,1,0,1,12160,12192,0,0,0,0,1,1,32,1,1,0,0,1],\"FLAG\":0,\"BASE\":1,\"CMND\":\"" GALOPED_DEFAULT_CMD "\"}"
 
-// Activate template on reset/flash new, and keep it on boot-loop protection reset
+// Activate template on reset/flash new
 #define MODULE USER_MODULE
-#define FALLBACK_MODULE USER_MODULE
 
 #endif // GALOPED_BACKLIGHT
 
