@@ -605,7 +605,7 @@
       "plot": "",
       "pos_files": "",
       "specctra_dsn": "",
-      "step": "kicad-galoped-dekad-pcb.step",
+      "step": "kicad-galoped-pcb-v3.step",
       "svg": "",
       "vrml": ""
     },

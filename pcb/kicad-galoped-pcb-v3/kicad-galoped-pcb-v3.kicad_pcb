@@ -2466,15 +2466,15 @@
 			(uuid "a8d3bd2d-70aa-47a9-a6a0-f459befd156c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/LED_THT.3dshapes/LED_D3.0mm_Clear.step"
+		(model "${KICAD9_3DMODEL_DIR}/LED_THT.3dshapes/LED_D3.0mm.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 0 1.5)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -0 -0 -0)
 			)
 		)
 	)
@@ -2956,15 +2956,15 @@
 			(uuid "05240376-688c-447e-917f-ed22b115667f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/LED_THT.3dshapes/LED_D3.0mm_Clear.step"
+		(model "${KICAD9_3DMODEL_DIR}/LED_THT.3dshapes/LED_D3.0mm_Green.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 0 1.5)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -0 -0 -0)
 			)
 		)
 	)
@@ -4561,9 +4561,9 @@
 			(uuid "d4d6e40c-7df3-42f9-963e-76c528d110fd")
 		)
 		(embedded_fonts no)
-		(model "/home/devel/projects/pws-kicad-lib/3dmodels/pws-kicad-lib.3dshapes/USB-C-TH_HX-TYPE-C-16P-180-LC-BH10.0-TYPE-C-VERTICAL.wrl"
+		(model "/home/devel/projects/pws-kicad-lib/3dmodels/pws-kicad-lib.3dshapes/USB-C-TH_HX-TYPE-C-16P-180-LC-BH10.0-TYPE-C-VERTICAL.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 0 2.59)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -7189,9 +7189,9 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "/home/devel/projects/pws-kicad-lib/3dmodels/pws-kicad-lib.3dshapes/WIRELM-SMD_ESP32-S3-WROOM-1.wrl"
+		(model "/home/devel/projects/pws-kicad-lib/3dmodels/pws-kicad-lib.3dshapes/WIRELM-SMD_ESP32-S3-WROOM-1.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 3.65 0)
 			)
 			(scale
 				(xyz 1 1 1)
