@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('FreeCAD Model'),'2;1');
-FILE_NAME('Open CASCADE Shape Model','2026-12-20T12:37:44',(''),(''),
+FILE_NAME('Open CASCADE Shape Model','2026-12-25T10:27:08',(''),(''),
   'Open CASCADE STEP processor 8.0','FreeCAD','Unknown');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
