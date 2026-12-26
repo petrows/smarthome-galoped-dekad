@@ -216,6 +216,11 @@ All passives are 0805 from the JLCPCB basic list.
 LED resistors R10 and R11 are 1 kΩ: low brightness from 3.3 V, checked on a
 real LED.
 
+LED polarity (D2 LINK, D3 PWR): the square pad is the cathode and goes to
+ground. The short lead goes into the square pad, the long lead (anode) into the
+round one. On a LED with trimmed leads the flat side of the body marks the
+cathode (square pad).
+
 ## Layout rules
 
 - `kicad-galoped-pcb-v3.kicad_dru` checks the USB data lines: no vias, length
